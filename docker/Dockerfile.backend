@@ -1,0 +1,27 @@
+FROM node:20-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
+WORKDIR /app
+
+FROM base AS prod-deps
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY apps/backend/package.json apps/backend/
+RUN pnpm install --frozen-lockfile --prod --filter @tourism/backend
+
+FROM base AS build
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
+COPY apps/backend apps/backend
+RUN pnpm install --frozen-lockfile
+RUN pnpm --filter @tourism/backend build
+
+FROM base AS runtime
+COPY --from=prod-deps /app/node_modules /app/node_modules
+COPY --from=prod-deps /app/apps/backend/node_modules /app/apps/backend/node_modules
+COPY --from=build /app/apps/backend/dist /app/apps/backend/dist
+COPY apps/backend/package.json /app/apps/backend/
+COPY apps/backend/.env.example /app/apps/backend/.env
+
+EXPOSE 5000
+WORKDIR /app/apps/backend
+CMD ["node", "dist/main"]

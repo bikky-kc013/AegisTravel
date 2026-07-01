@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Production builds
+dist/
+build/
+out/
+.next/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Coverage
+coverage/
+*.lcov
+.nyc_output
+
+# Cache
+.eslintcache
+.cache
+.parcel-cache
+.tsbuildinfo
+
+# Temp
+tmp/
+temp/
+
+# Database
+*.sqlite
+*.db
+
+# Docker
+docker/.env
+
+# React Native / Expo
+*.apk
+*.ipa
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+.expo/
+*.tsbuildinfo

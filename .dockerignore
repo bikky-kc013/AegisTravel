@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+dist/
+build/
+.git/
+.gitignore
+*.md
+.env
+.env.local
+.eslintcache
+coverage/
+tmp/

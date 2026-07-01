@@ -1,0 +1,10 @@
+packages:
+  - 'apps/*'
+allowBuilds:
+  '@nestjs/core': true
+  esbuild: true
+onlyBuiltDependencies:
+  - bcrypt
+  - '@nestjs/core'
+  - msgpackr-extract
+  - esbuild

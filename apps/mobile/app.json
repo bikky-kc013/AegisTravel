@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Tourist Safety Application",
+    "slug": "tourist-safety-application",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "tourist-safety-app",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#4F46E5"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tourism.touristsafetyapp",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs your location for safety monitoring and emergency response.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs your location for background safety monitoring."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#4F46E5"
+      },
+      "package": "com.tourism.touristsafetyapp",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "This app needs your location for safety monitoring and emergency response.",
+          "locationWhenInUsePermission": "This app needs your location for safety monitoring."
+        }
+      ],
+      "expo-router",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

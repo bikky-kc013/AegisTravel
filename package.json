@@ -1,0 +1,42 @@
+{
+  "name": "AegisTravel",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Smart Tourist Safety Monitoring & Incident Response System",
+  "scripts": {
+    "backend:dev": "pnpm --filter @tourism/backend dev",
+    "backend:build": "pnpm --filter @tourism/backend build",
+    "backend:start": "pnpm --filter @tourism/backend start:prod",
+    "backend:lint": "pnpm --filter @tourism/backend lint",
+    "mobile:dev": "pnpm --filter @tourism/mobile dev",
+    "mobile:android": "pnpm --filter @tourism/mobile android",
+    "mobile:ios": "pnpm --filter @tourism/mobile ios",
+    "mobile:lint": "pnpm --filter @tourism/mobile lint",
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build",
+    "clean": "pnpm -r clean",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,json}\"",
+    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f docker/docker-compose.yml down",
+    "docker:build": "docker compose -f docker/docker-compose.yml build",
+    "docker:dev:up": "docker compose -f docker/docker-compose.dev.yml up -d",
+    "docker:dev:down": "docker compose -f docker/docker-compose.dev.yml down",
+    "docker:dev:build": "docker compose -f docker/docker-compose.dev.yml build",
+    "docker:logs": "docker compose -f docker/docker-compose.yml logs -f",
+    "docker:dev:logs": "docker compose -f docker/docker-compose.dev.yml logs -f",
+    "db:migrate": "pnpm --filter @tourism/backend migration:run",
+    "db:seed": "pnpm --filter @tourism/backend seed",
+    "admin:dev": "pnpm --filter @tourism/admin dev",
+    "admin:build": "pnpm --filter @tourism/admin build"
+  },
+  "onlyBuiltDependencies": [
+    "bcrypt",
+    "@nestjs/core",
+    "msgpackr-extract",
+    "esbuild"
+  ],
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}

@@ -1,0 +1,10 @@
+export { MeshManager } from './MeshManager';
+export { MeshMessage, MeshMessageType, MeshConfig, NearbyDevice, MeshPayload, DEFAULT_MESH_CONFIG, createMeshMessage } from './MeshMessage';
+export { useMesh, getMeshManager, setMeshManager } from './useMesh';
+export type { UseMeshReturn } from './useMesh';
+export type { MeshStatus, MeshMode } from './MeshManager';
+export type { SyncEvent } from './MeshSync';
+export { NetworkMonitor } from './utils/NetworkMonitor';
+export { BackgroundMeshService } from './BackgroundMeshService';
+export * as MeshDatabase from './MeshDatabase';
+export * as MeshStorage from './MeshStorage';
